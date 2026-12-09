@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Award, TrendingUp, Target, User, Calendar, ShieldAlert, ExternalLink } from 'lucide-react';
 import { getPlayerCareerStats, getPlayerProfile } from '../../services/cricketApi';
 import TeamFlag from './TeamFlag';
@@ -85,7 +86,7 @@ export default function PlayerStatsModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === 'undefined') return null;
 
   const player = profileInfo?.player || data?.player;
   const injuryObj =
@@ -100,8 +101,8 @@ export default function PlayerStatsModal({
   const hasBatting = battingStats && Number(battingStats.matches || 0) > 0;
   const hasBowling = bowlingStats && Number(bowlingStats.innings || 0) > 0;
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+  return createPortal(
+    <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
       {/* Click outside backdrop */}
       <div className="fixed inset-0" onClick={onClose} />
 
@@ -474,6 +475,7 @@ export default function PlayerStatsModal({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

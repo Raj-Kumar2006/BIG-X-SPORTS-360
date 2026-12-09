@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { X, Search, Calendar, ChevronRight } from 'lucide-react';
 import TeamFlag from './TeamFlag';
@@ -73,9 +74,9 @@ export default function AllFixturesModal({
     });
   }, [matches, filter, searchQuery]);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn"
       onClick={onClose}
@@ -85,7 +86,7 @@ export default function AllFixturesModal({
     >
       {/* Modal / Mobile Bottom Sheet */}
       <div
-        className="bg-white w-full max-w-4xl h-[92dvh] sm:h-auto sm:max-h-[88vh] rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200/80"
+        className="bg-white w-full max-w-4xl max-h-[92vh] h-[92dvh] sm:h-auto sm:max-h-[88vh] rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-slate-200/80 select-text"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Dark Broadcast Header */}
@@ -287,6 +288,7 @@ export default function AllFixturesModal({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

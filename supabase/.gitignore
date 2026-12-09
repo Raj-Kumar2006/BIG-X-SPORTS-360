@@ -1,0 +1,22 @@
+# Dependencies & Build Outputs
+node_modules/
+**/node_modules/
+dist/
+
+# Local Supabase secrets, environment files & CLI cache (never commit)
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.secret
+.temp/
+
+# Logs & OS / editor temp files
+*.log
+.DS_Store
+Thumbs.db
+
+# Markdown / documentation files
+*.md

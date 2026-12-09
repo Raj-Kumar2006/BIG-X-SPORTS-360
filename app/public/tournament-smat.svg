@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 195" width="400" height="195">
+  <defs>
+    <linearGradient id="bg-SMAT" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B365D" />
+      <stop offset="100%" stop-color="#0B1E38" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="195" rx="16" fill="url(#bg-SMAT)" />
+  <circle cx="340" cy="95" r="75" fill="#00D26A" fill-opacity="0.12" />
+  <circle cx="340" cy="95" r="45" fill="none" stroke="#00D26A" stroke-width="2" stroke-dasharray="6 4" />
+  <text x="340" y="104" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="900" text-anchor="middle" letter-spacing="1.5">SMAT</text>
+  
+  <rect x="24" y="24" width="105" height="22" rx="6" fill="rgba(0,0,0,0.35)" stroke="#00D26A" stroke-width="1" />
+  <text x="76" y="38" fill="#00D26A" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="800" text-anchor="middle" letter-spacing="1">DOMESTIC T20</text>
+  
+  <text x="24" y="96" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="900" letter-spacing="-0.3">SYED MUSHTAQ ALI</text>
+  <text x="24" y="122" fill="rgba(255,255,255,0.7)" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="0.5">BCCI T20 TROPHY | INDIA</text>
+  
+  <g transform="translate(24, 142)">
+    <rect width="112" height="26" rx="13" fill="#00D26A" />
+    <text x="56" y="17" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" text-anchor="middle">View Fixtures →</text>
+  </g>
+</svg>

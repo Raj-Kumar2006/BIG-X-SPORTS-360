@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Manrope', sans-serif;
+  --font-manrope: 'Manrope', sans-serif;
+  --font-barlow: 'Manrope', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: #ffffff;
+    color: #0f172a;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Main Headings – Manrope – 800 */
+  h1, h2, .main-heading {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  /* Section & Card Headlines – Manrope – 700 */
+  h3, h4, .news-headline {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  /* Paragraphs & Descriptions – Manrope – 400 */
+  p, .body-desc {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+  }
+
+  /* Buttons & Actions – Manrope – 600/700 */
+  button, .btn-action {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+  }
+}
+
+/* ======================================================== */
+/* TYPOGRAPHY SYSTEM SPECIFICATIONS (Manrope, sans-serif)   */
+/* ======================================================== */
+
+.font-nav-menu {
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -0.005em;
+}
+
+.font-match-card {
+  font-family: 'Manrope', sans-serif;
+}
+
+.font-live-score, .font-scores {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+}
+
+.font-player-stat, .font-player-stats {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ======================================================== */
+/* HIDE SCROLLBARS CLEANLY WITHOUT UNIVERSAL * SELECTOR     */
+/* ======================================================== */
+html,
+body,
+.scrollbar-hide,
+.no-scrollbar {
+  -ms-overflow-style: none !important; /* IE and Edge */
+  scrollbar-width: none !important; /* Firefox */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.scrollbar-hide::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Shake Animation for Invalid Inputs / Danger state */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+.animate-shake {
+  animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Success Pulse Animation */
+@keyframes successPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+.animate-success {
+  animation: successPulse 0.35s ease-out both;
+}
+
+/* Toast Slide-In Animation */
+@keyframes toastSlideIn {
+  from {
+    transform: translateY(-16px) scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+.animate-toast {
+  animation: toastSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth Step Entry, Staggered Reveals & Gentle Ambient Motion for Admin Login */
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+.animate-step-in {
+  animation: stepFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.animate-reveal-up {
+  animation: revealUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes headerSlideDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.animate-header-in {
+  animation: headerSlideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ambientFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.08);
+  }
+}
+.animate-ambient-float {
+  animation: ambientFloat 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes radarSpinCw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-radar-cw {
+  animation: radarSpinCw 75s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes radarSpinCcw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+.animate-radar-ccw {
+  animation: radarSpinCcw 52s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes digitPop {
+  0% {
+    transform: scale(0.9);
+  }
+  55% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-digit-pop {
+  animation: digitPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.animate-card-float {
+  animation: cardFloat 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-step-in,
+  .animate-reveal-up,
+  .animate-header-in,
+  .animate-ambient-float,
+  .animate-radar-cw,
+  .animate-radar-ccw,
+  .animate-digit-pop,
+  .animate-card-float,
+  .animate-page-in {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Minimal GPU-composited route entry & scroll reveal animations */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.animate-page-in {
+  animation: pageEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Skip layout/paint for offscreen below-the-fold sections */
+.defer-paint {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+

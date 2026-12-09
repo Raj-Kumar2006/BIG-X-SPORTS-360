@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172b" />
+    <title>Big X Sports 360</title>
+    <meta name="description" content="Your all-in-one sports channel for cricket news, match details, analysis and more" />
+    <link rel="preconnect" href="https://rest.entitysport.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root">
+      <div style="position:fixed;inset:0;background:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Manrope',sans-serif;z-index:99999;">
+        <div style="position:relative;width:58px;height:58px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+          <div style="position:absolute;inset:0;border-radius:50%;border:3px solid #fee2e2;border-top-color:#dc2626;animation:bx-spin 0.75s cubic-bezier(0.4,0,0.2,1) infinite;"></div>
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#dc2626,#991b1b);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(220,38,38,0.32);">
+            <span style="color:#ffffff;font-size:11px;font-weight:900;letter-spacing:-0.5px;">360</span>
+          </div>
+        </div>
+        <div style="font-size:13.5px;font-weight:800;color:#0f172a;letter-spacing:0.8px;text-transform:uppercase;">Big X Sports 360</div>
+        <div style="font-size:11px;font-weight:600;color:#94a3b8;margin-top:4px;">Loading Live Sports Experience...</div>
+      </div>
+      <style>
+        @keyframes bx-spin {
+          to { transform: rotate(360deg); }
+        }
+      </style>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

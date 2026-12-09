@@ -129,14 +129,14 @@ export default function TeamFlag({
   const displayAlt = alt || teamName || shortName || 'Team Flag';
   const label = (shortName || teamName || '?').slice(0, 3).toUpperCase();
 
-  // Uniform bounding boxes: guarantees all team flag icons have identical width and height
-  const containerClasses = {
-    xs: 'w-6 h-4',
-    sm: 'w-7 h-4.5',
-    md: 'w-8 h-5.5',
-    lg: 'w-10 h-7',
-    xl: 'w-14 h-9.5',
+  const dims = {
+    xs: { w: 24, h: 16, cls: 'w-6 h-4' },
+    sm: { w: 28, h: 18, cls: 'w-7 h-4.5' },
+    md: { w: 32, h: 22, cls: 'w-8 h-5.5' },
+    lg: { w: 40, h: 28, cls: 'w-10 h-7' },
+    xl: { w: 56, h: 38, cls: 'w-14 h-9.5' },
   }[size];
+  const containerClasses = dims.cls;
 
   if (hasError || !imgSrc) {
     return (
@@ -154,7 +154,10 @@ export default function TeamFlag({
       <img
         src={imgSrc}
         alt={displayAlt}
+        width={dims.w}
+        height={dims.h}
         loading="lazy"
+        decoding="async"
         onError={() => {
           if (logoUrl && imgSrc !== logoUrl) {
             setImgSrc(logoUrl);

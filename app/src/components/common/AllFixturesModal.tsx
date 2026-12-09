@@ -169,7 +169,7 @@ export default function AllFixturesModal({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search team or series..."
+              placeholder="Search"
               className="w-full pl-9 pr-8 py-2 sm:py-1.5 bg-gray-50 border border-gray-200 rounded-xl text-[16px] sm:text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none focus:bg-white focus:border-red-500 transition"
             />
             {searchQuery && (

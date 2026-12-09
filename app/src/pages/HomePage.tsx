@@ -1,32 +1,41 @@
+import { lazy, Suspense } from 'react';
 import HeroBanner from '../components/home/HeroBanner';
 import LiveScores from '../components/home/LiveScores';
-import PopularTournaments from '../components/home/PopularTournaments';
-import OtherSports from '../components/home/OtherSports';
-import LatestBlogs from '../components/home/LatestBlogs';
-import LatestVideos from '../components/home/LatestVideos';
-import SocialNewsletter from '../components/home/SocialNewsletter';
-import RevealSection from '../components/common/RevealSection';
+
+const PopularTournaments = lazy(() => import('../components/home/PopularTournaments'));
+const OtherSports = lazy(() => import('../components/home/OtherSports'));
+const LatestBlogs = lazy(() => import('../components/home/LatestBlogs'));
+const LatestVideos = lazy(() => import('../components/home/LatestVideos'));
+const SocialNewsletter = lazy(() => import('../components/home/SocialNewsletter'));
+
+function SectionPlaceholder({ height = 'h-64' }: { height?: string }) {
+  return (
+    <div className="max-w-[1480px] mx-auto px-3 sm:px-5 lg:px-6 py-4">
+      <div className={`w-full ${height} rounded-2xl bg-slate-100/70 animate-pulse`} />
+    </div>
+  );
+}
 
 export default function HomePage() {
   return (
     <div className="min-h-screen">
       <HeroBanner />
       <LiveScores />
-      <RevealSection>
+      <Suspense fallback={<SectionPlaceholder height="h-52" />}>
         <PopularTournaments />
-      </RevealSection>
-      <RevealSection>
+      </Suspense>
+      <Suspense fallback={<SectionPlaceholder height="h-44" />}>
         <OtherSports />
-      </RevealSection>
-      <RevealSection>
+      </Suspense>
+      <Suspense fallback={<SectionPlaceholder height="h-72" />}>
         <LatestBlogs />
-      </RevealSection>
-      <RevealSection>
+      </Suspense>
+      <Suspense fallback={<SectionPlaceholder height="h-72" />}>
         <LatestVideos />
-      </RevealSection>
-      <RevealSection>
+      </Suspense>
+      <Suspense fallback={<SectionPlaceholder height="h-48" />}>
         <SocialNewsletter />
-      </RevealSection>
+      </Suspense>
     </div>
   );
 }

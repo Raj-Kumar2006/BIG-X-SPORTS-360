@@ -198,6 +198,8 @@ export default function LatestBlogs() {
                         'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=600&auto=format&fit=crop'
                       }
                       alt={blog.title}
+                      width={235}
+                      height={132}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ease-out"
                       loading="lazy"
                       decoding="async"

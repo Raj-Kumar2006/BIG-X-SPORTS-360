@@ -172,11 +172,13 @@ export default function OtherSports() {
 
                 const itemInner = (
                   <>
-                    <div className="w-[84px] h-[84px] sm:w-[104px] sm:h-[104px] md:w-[114px] md:h-[114px] rounded-full overflow-hidden border-2 border-gray-200 group-hover:border-red-500 shadow-xs group-hover:shadow-md transition-all duration-200 bg-gray-100 flex items-center justify-center">
+                    <div className="w-[84px] h-[84px] sm:w-[104px] sm:h-[104px] md:w-[114px] md:h-[114px] rounded-full overflow-hidden border-2 border-gray-200 group-hover:border-red-500 shadow-xs group-hover:shadow-md transition-[border-color,box-shadow] duration-200 bg-gray-100 flex items-center justify-center">
                       {showImage ? (
                         <img
                           src={imgUrl}
                           alt={sport.name}
+                          width={114}
+                          height={114}
                           className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-108"
                           loading="lazy"
                           decoding="async"

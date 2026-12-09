@@ -125,7 +125,7 @@ export default function TeamsPage() {
                     setQuery(e.target.value);
                     setPage(1);
                   }}
-                  placeholder="Search team name..."
+                  placeholder="Search"
                   className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 focus:border-red-400 focus:bg-slate-900/90 text-xs sm:text-sm text-white placeholder:text-slate-400 outline-none transition"
                 />
               </div>
@@ -145,11 +145,10 @@ export default function TeamsPage() {
                       key={tab.id}
                       type="button"
                       onClick={() => setDetailTab(tab.id as TeamTab)}
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition ${
-                        active
-                          ? 'bg-red-600 text-white shadow-xs'
-                          : 'bg-white/5 text-slate-300 hover:text-white hover:bg-white/10'
-                      }`}
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition ${active
+                        ? 'bg-red-600 text-white shadow-xs'
+                        : 'bg-white/5 text-slate-300 hover:text-white hover:bg-white/10'
+                        }`}
                     >
                       <Icon className="w-3.5 h-3.5" />
                       <span>{tab.label}</span>

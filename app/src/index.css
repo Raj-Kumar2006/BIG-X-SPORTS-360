@@ -288,18 +288,9 @@ body::-webkit-scrollbar,
 
 .reveal-section {
   opacity: 0;
-  transform: translate3d(0, 12px, 0);
-  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.25s ease-out;
 }
 .reveal-section.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-/* Skip layout/paint for offscreen below-the-fold sections */
-.defer-paint {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 320px;
 }
 

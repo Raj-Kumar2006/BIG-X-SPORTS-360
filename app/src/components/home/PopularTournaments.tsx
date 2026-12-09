@@ -167,11 +167,13 @@ export default function PopularTournaments() {
               {filteredCards.map((card) => {
                 const isExternal = /^https?:\/\//i.test(card.url);
                 const cardClassName =
-                  'flex-shrink-0 w-[170px] sm:w-[195px] md:w-[210px] aspect-[2.05/1] rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 border border-gray-200/90 bg-white group block relative';
+                  'flex-shrink-0 w-[170px] sm:w-[195px] md:w-[210px] aspect-[2.05/1] rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 border border-gray-200/90 bg-white group block relative';
                 const cardImg = (
                   <img
                     src={card.image}
                     alt={card.title}
+                    width={210}
+                    height={102}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     loading="lazy"
                     decoding="async"
@@ -205,7 +207,7 @@ export default function PopularTournaments() {
               type="button"
               onClick={() => scroll('left')}
               aria-label="Scroll left"
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-gray-200 text-gray-700 shadow-2xs hover:bg-gray-50 hover:text-red-600 hover:border-red-300 flex items-center justify-center cursor-pointer transition-all active:scale-95 shrink-0"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-gray-200 text-gray-700 shadow-2xs hover:bg-gray-50 hover:text-red-600 hover:border-red-300 flex items-center justify-center cursor-pointer transition-[background-color,border-color,color,transform] active:scale-95 shrink-0"
             >
               <ChevronLeft className="w-3.5 h-3.5 stroke-[2.5]" />
             </button>
@@ -213,7 +215,7 @@ export default function PopularTournaments() {
 
           <Link
             to="/sports/cricket"
-            className="px-3.5 py-1.5 sm:px-4 sm:py-1.5 rounded-full bg-white hover:bg-red-50/70 border border-gray-200 hover:border-red-300 text-[11px] sm:text-xs font-extrabold text-red-600 hover:text-red-700 inline-flex items-center gap-1.5 transition-all shadow-2xs active:scale-95 whitespace-nowrap shrink-0"
+            className="px-3.5 py-1.5 sm:px-4 sm:py-1.5 rounded-full bg-white hover:bg-red-50/70 border border-gray-200 hover:border-red-300 text-[11px] sm:text-xs font-extrabold text-red-600 hover:text-red-700 inline-flex items-center gap-1.5 transition-[background-color,border-color,color,transform] shadow-2xs active:scale-95 whitespace-nowrap shrink-0"
           >
             <span>View All Tournaments</span>
             <span className="shrink-0">→</span>
@@ -224,7 +226,7 @@ export default function PopularTournaments() {
               type="button"
               onClick={() => scroll('right')}
               aria-label="Scroll right"
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-gray-200 text-gray-700 shadow-2xs hover:bg-gray-50 hover:text-red-600 hover:border-red-300 flex items-center justify-center cursor-pointer transition-all active:scale-95 shrink-0"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-gray-200 text-gray-700 shadow-2xs hover:bg-gray-50 hover:text-red-600 hover:border-red-300 flex items-center justify-center cursor-pointer transition-[background-color,border-color,color,transform] active:scale-95 shrink-0"
             >
               <ChevronRight className="w-3.5 h-3.5 stroke-[2.5]" />
             </button>

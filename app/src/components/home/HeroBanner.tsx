@@ -1,18 +1,38 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { getActiveBanners, getStorageUrl } from '../../services/contentService';
 import type { Banner } from '../../types';
 
+const BANNERS_CACHE_KEY = 'bigx_banners_cache_v1';
+
+function readCachedBanners(): Banner[] {
+  try {
+    const raw = localStorage.getItem(BANNERS_CACHE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 export default function HeroBanner() {
-  const [banners, setBanners] = useState<Banner[]>([]);
+  const [banners, setBanners] = useState<Banner[]>(() => readCachedBanners());
   const [current, setCurrent] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => banners.length === 0);
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   const fetchBanners = useCallback(() => {
     getActiveBanners()
       .then((data) => {
         const active = data || [];
         setBanners(active);
+        try {
+          localStorage.setItem(BANNERS_CACHE_KEY, JSON.stringify(active));
+        } catch {
+          // Ignore storage quota errors
+        }
         setCurrent((prev) => (active.length > 0 && prev >= active.length ? 0 : prev));
       })
       .catch((err) => {
@@ -54,16 +74,33 @@ export default function HeroBanner() {
     return () => clearInterval(timer);
   }, [next, total]);
 
-  // Skeleton while loading to eliminate layout shift
+  // Reset load fade cleanly if slide URL changes, or reveal immediately if cached
+  const activeBanner = banners[current];
+  const resolveBannerUrl = (path?: string | null) => {
+    const clean = path?.trim();
+    if (!clean) return '';
+    if (clean.startsWith('http') || clean.startsWith('/') || clean.startsWith('data:')) {
+      return clean;
+    }
+    return getStorageUrl('banners', clean);
+  };
+  const imageUrl = resolveBannerUrl(activeBanner?.image_path);
+  const mobileImageUrl = resolveBannerUrl(activeBanner?.mobile_image_path);
+  const hasSeparateMobile = Boolean(mobileImageUrl);
+
+  useEffect(() => {
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setImgLoaded(true);
+    } else {
+      setImgLoaded(false);
+    }
+  }, [imageUrl, mobileImageUrl]);
+
+  // Clean subtle shimmer while initial banner list loads (zero CLS)
   if (loading) {
     return (
       <div className="max-w-[1480px] mx-auto px-3 sm:px-5 lg:px-6 mt-2 sm:mt-3.5 select-none">
-        <div className="w-full h-[145px] sm:h-[205px] md:h-[260px] lg:h-[290px] xl:h-[345px] 2xl:h-[390px] rounded-xl sm:rounded-2xl bg-gradient-to-r from-gray-900 via-[#0d1627] to-gray-900 animate-pulse border border-gray-800 flex items-center justify-center">
-          <div className="flex items-center gap-2 text-gray-400 text-xs font-semibold">
-            <span className="w-2 h-2 rounded-full bg-red-600 animate-ping" />
-            <span>Loading Featured Banner...</span>
-          </div>
-        </div>
+        <div className="w-full h-[165px] sm:h-[215px] md:h-[260px] lg:h-[290px] xl:h-[345px] 2xl:h-[390px] rounded-xl sm:rounded-2xl bg-slate-200/80 skeleton border border-slate-200/80" />
       </div>
     );
   }
@@ -73,21 +110,7 @@ export default function HeroBanner() {
     return null;
   }
 
-  const currentBanner = banners[current];
-  const resolveBannerUrl = (path?: string | null) => {
-    const clean = path?.trim();
-    if (!clean) return '';
-    if (clean.startsWith('http') || clean.startsWith('/') || clean.startsWith('data:')) {
-      return clean;
-    }
-    return getStorageUrl('banners', clean);
-  };
-
-  const imageUrl = resolveBannerUrl(currentBanner?.image_path);
-  const mobileImageUrl = resolveBannerUrl(currentBanner?.mobile_image_path);
-  const hasSeparateMobile = Boolean(mobileImageUrl);
-
-  const targetLink = currentBanner?.target_url || '';
+  const targetLink = activeBanner?.target_url || '';
 
   const BannerWrapper = targetLink ? 'a' : 'div';
   const wrapperProps = targetLink
@@ -101,35 +124,41 @@ export default function HeroBanner() {
   return (
     <div className="max-w-[1480px] mx-auto px-3 sm:px-5 lg:px-6 mt-2 sm:mt-3.5 select-none">
       {/* Outer Rounded Hero Banner Card - supports dedicated Desktop + Mobile artworks */}
-      <div className="relative rounded-xl sm:rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow bg-[#070d19] group">
+      <div className="relative rounded-xl sm:rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow bg-slate-200/70 group">
         <BannerWrapper
           {...wrapperProps}
-          className={`block w-full ${
-            hasSeparateMobile
-              ? 'h-[175px] sm:h-[225px]'
-              : 'h-[145px] sm:h-[205px]'
-          } md:h-[260px] lg:h-[290px] xl:h-[345px] 2xl:h-[390px] overflow-hidden ${targetLink ? 'cursor-pointer' : ''}`}
+          className={`relative block w-full h-[165px] sm:h-[215px] md:h-[260px] lg:h-[290px] xl:h-[345px] 2xl:h-[390px] overflow-hidden ${targetLink ? 'cursor-pointer' : ''}`}
         >
+          {!imgLoaded && (imageUrl || mobileImageUrl) && (
+            <div className="absolute inset-0 skeleton pointer-events-none" />
+          )}
           {imageUrl || mobileImageUrl ? (
             <picture className="block w-full h-full">
               {mobileImageUrl && (
                 <source media="(max-width: 767px)" srcSet={mobileImageUrl} />
               )}
               <img
+                ref={imgRef}
                 src={imageUrl || mobileImageUrl}
                 alt="Promotional Banner"
+                width={1480}
+                height={390}
                 fetchPriority="high"
                 loading="eager"
-                className={`w-full h-full object-cover ${
+                decoding="sync"
+                onLoad={() => setImgLoaded(true)}
+                onError={() => setImgLoaded(true)}
+                className={`w-full h-full object-cover transition-opacity duration-300 ${
+                  imgLoaded ? 'opacity-100' : 'opacity-0'
+                } ${
                   hasSeparateMobile
                     ? 'object-center'
                     : 'object-[8%_center] sm:object-[15%_center] md:object-center'
                 } block select-none`}
-                decoding="async"
               />
             </picture>
           ) : (
-            <div className="w-full h-full bg-slate-800 flex items-center justify-center text-gray-400 text-xs sm:text-sm">
+            <div className="w-full h-full bg-slate-100 flex items-center justify-center text-slate-400 text-xs sm:text-sm">
               No banner image uploaded
             </div>
           )}
@@ -180,7 +209,7 @@ export default function HeroBanner() {
                   setCurrent(idx);
                 }}
                 aria-label={`Go to slide ${idx + 1}`}
-                className={`rounded-full transition-all cursor-pointer ${
+                className={`rounded-full transition-[width,background-color] duration-200 cursor-pointer ${
                   current === idx
                     ? 'w-3.5 sm:w-5 h-1.5 sm:h-2 bg-red-600'
                     : 'w-1.5 sm:w-2 h-1.5 sm:h-2 bg-white/60 hover:bg-white'

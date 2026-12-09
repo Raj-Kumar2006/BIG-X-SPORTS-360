@@ -185,6 +185,8 @@ export default function LatestVideos() {
                         <img
                           src={thumbUrl}
                           alt={video.title}
+                          width={235}
+                          height={132}
                           className="w-full h-full object-cover group-hover/play:scale-105 transition-transform duration-300"
                           loading="lazy"
                           decoding="async"

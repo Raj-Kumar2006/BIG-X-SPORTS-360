@@ -73,7 +73,7 @@ export default function PlayersPage() {
                   setQuery(e.target.value);
                   setPage(1);
                 }}
-                placeholder="Search cricketer name..."
+                placeholder="Search"
                 className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 focus:border-red-400 focus:bg-slate-900/90 text-xs sm:text-sm text-white placeholder:text-slate-400 outline-none transition"
               />
             </div>

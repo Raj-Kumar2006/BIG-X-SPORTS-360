@@ -67,8 +67,12 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-4 space-y-3.5">
             <Link to="/" className="inline-block">
               <img
-                src="/logo.png"
+                src="/logo-sm.png"
                 alt="BIG X SPORTS 360"
+                width={124}
+                height={40}
+                loading="lazy"
+                decoding="async"
                 className="h-9 sm:h-10 w-auto object-contain"
               />
             </Link>

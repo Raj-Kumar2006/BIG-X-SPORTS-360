@@ -67,11 +67,10 @@ export default function RankingsPage() {
                       setGender(g.id as GenderMode);
                       if (g.id === 'women' && group === 'wtc') setGroup('teams');
                     }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
-                      gender === g.id
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-300 hover:text-white hover:bg-white/10'
-                    }`}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${gender === g.id
+                      ? 'bg-white text-slate-900 shadow-xs'
+                      : 'text-slate-300 hover:text-white hover:bg-white/10'
+                      }`}
                   >
                     {g.label}
                   </button>
@@ -82,24 +81,23 @@ export default function RankingsPage() {
                 <div className="inline-flex items-center gap-1 bg-white/10 p-1 rounded-xl border border-white/10">
                   {(gender === 'men'
                     ? [
-                        { id: 'tests', label: 'Test' },
-                        { id: 'odis', label: 'ODI' },
-                        { id: 't20s', label: 'T20I' },
-                      ]
+                      { id: 'tests', label: 'Test' },
+                      { id: 'odis', label: 'ODI' },
+                      { id: 't20s', label: 'T20I' },
+                    ]
                     : [
-                        { id: 'odis', label: 'ODI' },
-                        { id: 't20s', label: 'T20I' },
-                      ]
+                      { id: 'odis', label: 'ODI' },
+                      { id: 't20s', label: 'T20I' },
+                    ]
                   ).map((f) => (
                     <button
                       key={f.id}
                       type="button"
                       onClick={() => setFormat(f.id as FormatTab)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
-                        format === f.id
-                          ? 'bg-red-600 text-white shadow-xs'
-                          : 'text-slate-300 hover:text-white hover:bg-white/10'
-                      }`}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${format === f.id
+                        ? 'bg-red-600 text-white shadow-xs'
+                        : 'text-slate-300 hover:text-white hover:bg-white/10'
+                        }`}
                     >
                       {f.label}
                     </button>
@@ -121,11 +119,10 @@ export default function RankingsPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setGroup(tab.id as GroupTab)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer transition ${
-                    group === tab.id
-                      ? 'bg-red-600 text-white shadow-xs'
-                      : 'bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white'
-                  }`}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer transition ${group === tab.id
+                    ? 'bg-red-600 text-white shadow-xs'
+                    : 'bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white'
+                    }`}
                 >
                   {tab.label}
                 </button>
@@ -147,11 +144,10 @@ export default function RankingsPage() {
 
               const cardContent = (
                 <div
-                  className={`rounded-2xl p-4 sm:p-5 border transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 flex items-center justify-between gap-4 ${
-                    isFirst
-                      ? 'bg-gradient-to-br from-[#0f172a] to-[#1e293b] text-white border-slate-700 shadow-md'
-                      : 'bg-white text-gray-900 border-gray-200 hover:border-red-300 shadow-2xs hover:shadow-md'
-                  }`}
+                  className={`rounded-2xl p-4 sm:p-5 border transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 flex items-center justify-between gap-4 ${isFirst
+                    ? 'bg-gradient-to-br from-[#0f172a] to-[#1e293b] text-white border-slate-700 shadow-md'
+                    : 'bg-white text-gray-900 border-gray-200 hover:border-red-300 shadow-2xs hover:shadow-md'
+                    }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <span
@@ -161,9 +157,8 @@ export default function RankingsPage() {
                     </span>
                     <div className="min-w-0">
                       <span
-                        className={`text-[10px] font-bold uppercase tracking-wider block ${
-                          isFirst ? 'text-amber-300' : 'text-gray-400'
-                        }`}
+                        className={`text-[10px] font-bold uppercase tracking-wider block ${isFirst ? 'text-amber-300' : 'text-gray-400'
+                          }`}
                       >
                         Rank #{entry.rank}
                       </span>
@@ -179,9 +174,8 @@ export default function RankingsPage() {
                   </div>
                   <div className="text-right shrink-0">
                     <span
-                      className={`text-2xl font-extrabold font-numeric block leading-none ${
-                        isFirst ? 'text-white' : 'text-red-600'
-                      }`}
+                      className={`text-2xl font-extrabold font-numeric block leading-none ${isFirst ? 'text-white' : 'text-red-600'
+                        }`}
                     >
                       {entry.rating}
                     </span>

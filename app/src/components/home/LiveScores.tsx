@@ -302,17 +302,28 @@ export default function LiveScores() {
       return mapped;
     };
 
-    const syncLiveOdds = (mappedList: any[]) => {
+    let oddsDelayTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const syncLiveOdds = (mappedList: any[], immediate = false) => {
       const targetIds = mappedList
         .filter((m: any) => (m.is_live || m.is_upcoming) && getCategoryForMatch(m))
         .slice(0, 10)
         .map((m: any) => m.match_id);
-      if (targetIds.length > 0) {
+      if (targetIds.length === 0) return;
+
+      const run = () => {
+        if (cancelled) return;
         void getMultipleMatchOdds(targetIds)
           .then((multi) => {
             if (!cancelled && multi) setOddsMap((prev) => ({ ...prev, ...multi }));
           })
           .catch(() => {});
+      };
+
+      if (immediate) {
+        run();
+      } else {
+        oddsDelayTimer = setTimeout(run, 900);
       }
     };
 
@@ -356,7 +367,7 @@ export default function LiveScores() {
           });
           return updated;
         });
-        syncLiveOdds(liveMapped);
+        syncLiveOdds(liveMapped, true);
       } catch {
         // Keep last state on transient error
       }
@@ -367,6 +378,7 @@ export default function LiveScores() {
 
     return () => {
       cancelled = true;
+      if (oddsDelayTimer) clearTimeout(oddsDelayTimer);
       clearInterval(interval);
     };
   }, []);
@@ -465,7 +477,7 @@ export default function LiveScores() {
               {[1, 2, 3, 4].map((i) => (
                 <div
                   key={i}
-                  className="w-[224px] sm:w-[250px] md:w-[265px] h-[148px] bg-white rounded-xl border border-gray-200/80 p-3.5 flex flex-col justify-between shrink-0 shadow-2xs animate-pulse"
+                  className="w-[224px] sm:w-[250px] md:w-[265px] h-[156px] bg-white rounded-xl border border-gray-200/80 p-3.5 flex flex-col justify-between shrink-0 shadow-2xs animate-pulse"
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div className="h-3 w-28 bg-gray-200/80 rounded" />
@@ -514,7 +526,7 @@ export default function LiveScores() {
                   <Link
                     key={`${match.match_id}-${idx}`}
                     to={`/match/${match.match_id}?tab=scorecard`}
-                    className="group/card w-[224px] sm:w-[250px] md:w-[265px] bg-white rounded-xl border border-gray-200 shadow-2xs hover:shadow-md hover:border-gray-300 hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-200 flex flex-col justify-between shrink-0 snap-start overflow-hidden font-match-card"
+                    className="group/card w-[224px] sm:w-[250px] md:w-[265px] min-h-[156px] bg-white rounded-xl border border-gray-200 shadow-2xs hover:shadow-md hover:border-gray-300 hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-200 flex flex-col justify-between shrink-0 snap-start overflow-hidden font-match-card"
                   >
                     {/* Top Card Body */}
                     <div className="p-3.5 pb-2.5 flex-1 flex flex-col justify-between">
@@ -670,7 +682,7 @@ export default function LiveScores() {
             type="button"
             onClick={() => scroll('left')}
             aria-label="Scroll left"
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-gray-200 text-gray-700 shadow-2xs hover:bg-gray-50 hover:text-red-600 hover:border-red-300 flex items-center justify-center cursor-pointer transition-all active:scale-95 shrink-0"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-gray-200 text-gray-700 shadow-2xs hover:bg-gray-50 hover:text-red-600 hover:border-red-300 flex items-center justify-center cursor-pointer transition-[background-color,border-color,color,transform] active:scale-95 shrink-0"
           >
             <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
           </button>
@@ -682,7 +694,7 @@ export default function LiveScores() {
               scrollRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
               setIsModalOpen(true);
             }}
-            className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-white hover:bg-red-50/70 border border-gray-200 hover:border-red-300 text-xs sm:text-sm font-extrabold text-red-600 hover:text-red-700 flex items-center gap-1.5 transition-all shadow-2xs active:scale-95 cursor-pointer"
+            className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-white hover:bg-red-50/70 border border-gray-200 hover:border-red-300 text-xs sm:text-sm font-extrabold text-red-600 hover:text-red-700 flex items-center gap-1.5 transition-[background-color,border-color,color,transform] shadow-2xs active:scale-95 cursor-pointer"
           >
             <span>All Fixtures</span>
             <span>→</span>
@@ -692,7 +704,7 @@ export default function LiveScores() {
             type="button"
             onClick={() => scroll('right')}
             aria-label="Scroll right"
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-gray-200 text-gray-700 shadow-2xs hover:bg-gray-50 hover:text-red-600 hover:border-red-300 flex items-center justify-center cursor-pointer transition-all active:scale-95 shrink-0"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-gray-200 text-gray-700 shadow-2xs hover:bg-gray-50 hover:text-red-600 hover:border-red-300 flex items-center justify-center cursor-pointer transition-[background-color,border-color,color,transform] active:scale-95 shrink-0"
           >
             <ChevronRight className="w-4 h-4 stroke-[2.5]" />
           </button>

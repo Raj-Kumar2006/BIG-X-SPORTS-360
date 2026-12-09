@@ -577,8 +577,11 @@ export default function Header() {
             <div className="flex items-center shrink-0 z-10">
               <Link to="/" className="flex items-center group py-1">
                 <img
-                  src="/logo.png"
+                  src="/logo-sm.png"
                   alt="BIG X SPORTS 360"
+                  width={124}
+                  height={40}
+                  decoding="async"
                   className="h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform group-hover:scale-102"
                   onError={(e) => {
                     const target = e.currentTarget;
@@ -610,7 +613,7 @@ export default function Header() {
                       key={link.label}
                       to={link.href}
                       className={cn(
-                        'px-2.5 xl:px-3.5 py-1.5 text-xs xl:text-[13px] font-nav-menu transition-all duration-200 rounded-full flex items-center gap-1.5 whitespace-nowrap shrink-0',
+                        'px-2.5 xl:px-3.5 py-1.5 text-xs xl:text-[13px] font-nav-menu transition-[background-color,color,box-shadow] duration-200 rounded-full flex items-center gap-1.5 whitespace-nowrap shrink-0',
                         isActive
                           ? 'bg-[#1e293b] text-white shadow-xs border border-slate-600/70 font-bold'
                           : 'text-slate-300 hover:text-white hover:bg-slate-700/60 font-semibold'
@@ -634,7 +637,7 @@ export default function Header() {
               <div ref={searchContainerRef} className="relative">
                 <form
                   onSubmit={handleSearchSubmit}
-                  className="relative flex items-center bg-slate-800/90 hover:bg-slate-800 focus-within:bg-slate-900 border border-slate-700 focus-within:border-red-500 rounded-full pl-2.5 sm:pl-3.5 pr-1 py-1 transition-all duration-200 focus-within:ring-2 focus-within:ring-red-500/20 shadow-inner group w-40 sm:w-52 md:w-56 xl:w-64"
+                  className="relative flex items-center bg-slate-800/90 hover:bg-slate-800 focus-within:bg-slate-900 border border-slate-700 focus-within:border-red-500 rounded-full pl-2.5 sm:pl-3.5 pr-1 py-1 transition-[background-color,border-color,box-shadow] duration-200 focus-within:ring-2 focus-within:ring-red-500/20 shadow-inner group w-40 sm:w-52 md:w-56 xl:w-64"
                 >
                   <Search className="w-3.5 h-3.5 text-slate-400 group-focus-within:text-red-500 transition-colors shrink-0" />
                   <input
@@ -651,7 +654,7 @@ export default function Header() {
                       loadSearchData();
                       setIsSearchOpen(true);
                     }}
-                    placeholder="Search matches, teams..."
+                    placeholder="Search"
                     className="w-full min-w-0 bg-transparent px-1.5 sm:px-2.5 py-0.5 sm:py-1 text-base sm:text-[13px] text-white placeholder:text-slate-400 font-medium outline-none"
                   />
 
@@ -677,7 +680,7 @@ export default function Header() {
                   <button
                     type="submit"
                     aria-label="Submit search"
-                    className="shrink-0 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-tr from-red-600 to-red-500 hover:from-red-500 hover:to-red-600 active:scale-95 text-white flex items-center justify-center transition-all duration-200 shadow-xs shadow-red-600/30 cursor-pointer"
+                    className="shrink-0 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-tr from-red-600 to-red-500 hover:from-red-500 hover:to-red-600 active:scale-95 text-white flex items-center justify-center transition-[transform,background-color] duration-200 shadow-xs shadow-red-600/30 cursor-pointer"
                   >
                     <Search className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[2.5]" />
                   </button>
@@ -765,8 +768,12 @@ export default function Header() {
               className="flex items-center"
             >
               <img
-                src="/logo.png"
+                src="/logo-sm.png"
                 alt="BIG X SPORTS 360"
+                width={87}
+                height={28}
+                loading="lazy"
+                decoding="async"
                 className="h-7 w-auto object-contain"
               />
             </Link>

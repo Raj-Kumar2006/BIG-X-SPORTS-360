@@ -124,17 +124,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           }
         }
 
-        // Also check Supabase Auth session in parallel
-        const { data: { session: supaSession } } = await supabase.auth.getSession();
-        if (supaSession?.user) {
-          const isRoleAdmin = await checkAdminRole(supaSession.user.id);
-          if (isRoleAdmin) {
-            setSession(supaSession);
-            setUser(supaSession.user);
-            setIsAdmin(true);
-            if (!storedSession) {
-              const meta = createSession(supaSession.user.id, supaSession.user.email || '', 'admin');
-              setSessionMeta(meta);
+        // Only query Supabase Auth / admin_profiles when on /admin routes or a stored session exists
+        const onAdminRoute =
+          typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+        if (onAdminRoute || storedSession) {
+          const { data: { session: supaSession } } = await supabase.auth.getSession();
+          if (supaSession?.user) {
+            const isRoleAdmin = await checkAdminRole(supaSession.user.id);
+            if (isRoleAdmin) {
+              setSession(supaSession);
+              setUser(supaSession.user);
+              setIsAdmin(true);
+              if (!storedSession) {
+                const meta = createSession(supaSession.user.id, supaSession.user.email || '', 'admin');
+                setSessionMeta(meta);
+              }
             }
           }
         }

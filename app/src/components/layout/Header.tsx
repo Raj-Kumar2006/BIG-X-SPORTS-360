@@ -16,7 +16,7 @@ import {
   Calendar,
   ArrowUpRight,
   Award,
-  Shield,
+  Flag,
   Users,
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
@@ -37,7 +37,7 @@ const navLinks = [
   { label: 'BBL', href: '/sports/bbl', icon: Sparkles },
   { label: 'Series', href: '/series', icon: Calendar },
   { label: 'Rankings', href: '/rankings', icon: Award },
-  { label: 'Teams', href: '/teams', icon: Shield },
+  { label: 'Teams', href: '/teams', icon: Flag },
   { label: 'Players', href: '/players', icon: Users },
 ];
 

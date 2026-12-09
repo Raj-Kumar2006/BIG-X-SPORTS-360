@@ -24,7 +24,6 @@ import { subscribeToMatchLiveStream } from '../services/liveStreamService';
 import TeamFlag from '../components/common/TeamFlag';
 import PlayerStatsModal from '../components/common/PlayerStatsModal';
 import MatchStatsChartsPanel from '../components/match/MatchStatsChartsPanel';
-import MatchOddsPanel from '../components/match/MatchOddsPanel';
 import type {
   FullMatchData,
   Innings,
@@ -80,7 +79,7 @@ export default function MatchDetailPage() {
   const [error, setError] = useState<string | null>(null);
 
   // Main UI Tabs
-  const [activeTab, setActiveTab] = useState<'commentary' | 'scorecard' | 'stats' | 'odds' | 'playing11' | 'info'>('scorecard');
+  const [activeTab, setActiveTab] = useState<'commentary' | 'scorecard' | 'stats' | 'playing11' | 'info'>('scorecard');
   const [activeInnings, setActiveInnings] = useState(0);
 
   // Commentary Filter & Per-Inning Commentary API
@@ -127,7 +126,6 @@ export default function MatchDetailPage() {
           requestedTab === 'scorecard' ||
           requestedTab === 'commentary' ||
           requestedTab === 'stats' ||
-          requestedTab === 'odds' ||
           requestedTab === 'playing11' ||
           requestedTab === 'info'
         ) {
@@ -880,7 +878,7 @@ export default function MatchDetailPage() {
         {/* ============================================================ */}
         {/* COMPACT INLINE MATCH ODDS & WIN PROBABILITY BAR               */}
         {/* ============================================================ */}
-        {activeTab !== 'odds' && (() => {
+        {(() => {
           const liveOddsObj =
             streamOdds?.live_odds && !Array.isArray(streamOdds.live_odds)
               ? streamOdds.live_odds
@@ -947,14 +945,6 @@ export default function MatchDetailPage() {
                       {mOdds.teamb?.lay || '—'}
                     </span>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('odds')}
-                    className="text-[11px] font-bold text-red-600 hover:underline cursor-pointer ml-1"
-                  >
-                    Sessions &amp; All Markets &rarr;
-                  </button>
                 </div>
               </div>
 
@@ -1013,15 +1003,6 @@ export default function MatchDetailPage() {
                 }`}
             >
               Stats &amp; Charts
-            </button>
-            <button
-              onClick={() => setActiveTab('odds')}
-              className={`py-2.5 relative whitespace-nowrap transition-colors cursor-pointer ${activeTab === 'odds'
-                ? 'text-red-600 font-black after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2.5px] after:bg-red-600'
-                : 'text-gray-500 hover:text-gray-900'
-                }`}
-            >
-              Match Odds
             </button>
             <button
               onClick={() => setActiveTab('playing11')}
@@ -1572,18 +1553,6 @@ export default function MatchDetailPage() {
         {/* ============================================================ */}
         {activeTab === 'stats' && matchId && (
           <MatchStatsChartsPanel matchId={matchId} />
-        )}
-
-        {/* ============================================================ */}
-        {/* TAB: WIN PROB & MARKET ODDS (Live Odds, Sessions & Settled)  */}
-        {/* ============================================================ */}
-        {activeTab === 'odds' && matchId && (
-          <MatchOddsPanel
-            matchId={matchId}
-            teamAName={match.teama?.short_name || match.teama?.name || 'Team A'}
-            teamBName={match.teamb?.short_name || match.teamb?.name || 'Team B'}
-            liveOddsOverride={streamOdds}
-          />
         )}
 
         {/* ============================================================ */}
